@@ -1,0 +1,1355 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     54310,       1347]
+NotebookOptionsPosition[     44657,       1213]
+NotebookOutlinePosition[     45179,       1232]
+CellTagsIndexPosition[     45136,       1229]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"SetSystemOptions", "[", 
+    RowBox[{"\"\<ReduceOptions\>\"", "->", 
+     RowBox[{"\"\<MaxModularPoints\>\"", "->", 
+      RowBox[{"10", "^", "7"}]}]}], "]"}], ";"}], "\n", "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{"run", " ", "once", " ", "per", " ", 
+    RowBox[{"(", 
+     RowBox[{"n", ",", "lambda"}], ")"}], " ", "choice"}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"RunHopf", "[", 
+     RowBox[{"n_Integer", ",", 
+      RowBox[{"lambda_Integer", ":", "1"}], ",", 
+      RowBox[{"computeEnhanced_", ":", "True"}]}], "]"}], ":=", 
+    RowBox[{"Module", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+       "J", ",", "M", ",", "vars", ",", "v1", ",", "v2", ",", "v3", ",", "v4",
+         ",", "e1", ",", "e2", ",", "e3", ",", "e4", ",", "relations", ",", 
+        "tSolve", ",", "soln", ",", "count", ",", "residuals", ",", "chk", ",",
+         "okQ", ",", "solList", ",", "imgSizes", ",", "tallies", ",", "phiE", 
+        ",", "tag", ",", "mStr"}], "}"}], ",", 
+      RowBox[{
+       RowBox[{"Print", "[", 
+        RowBox[{"\"\<--- Hopf#Hopf over \|01d53d_\>\"", ",", "n", 
+         ",", "\"\< with M = \>\"", ",", "lambda", ",", "\"\< J ---\>\""}], 
+        "]"}], ";", "\[IndentingNewLine]", 
+       RowBox[{"J", "=", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"0", ",", "1"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"-", "1"}], ",", "0"}], "}"}]}], "}"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"M", "=", 
+        RowBox[{"Mod", "[", 
+         RowBox[{
+          RowBox[{"lambda", " ", "J"}], ",", "n"}], "]"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"Print", "[", 
+        RowBox[{"\"\<Modulus n = \>\"", ",", "n", ",", "\"\<;  M =\\n\>\"", ",", 
+         RowBox[{"MatrixForm", "[", "M", "]"}]}], "]"}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"(*", 
+        RowBox[{"variables", ":", 
+         RowBox[{
+          RowBox[{"four", " ", "2", "D", " ", "arc"}], "-", "vectors"}]}], 
+        "*)"}], 
+       RowBox[{"vars", "=", 
+        RowBox[{"Array", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"Subscript", "[", 
+            RowBox[{"x", ",", "##"}], "]"}], "&"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"4", ",", "2"}], "}"}]}], "]"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"v1", ",", "v2", ",", "v3", ",", "v4"}], "}"}], "=", 
+        "vars"}], ";", "\[IndentingNewLine]", 
+       RowBox[{"(*", 
+        RowBox[{"quandle", " ", "relations", " ", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"symplectic", ":", 
+             RowBox[{"x", " ", "\:25b7", " ", "y"}]}], "=", 
+            RowBox[{
+             RowBox[{"x", "+"}], " ", "<", "x"}]}], ",", 
+           RowBox[{"y", ">", "y"}], ",", "  ", 
+           RowBox[{"<", "x"}], ",", 
+           RowBox[{
+            RowBox[{"y", ">"}], " ", "=", 
+            RowBox[{"x", ".", "M", ".", 
+             RowBox[{"y", "^", "T"}]}]}]}], ")"}]}], "*)"}], 
+       RowBox[{"e1", "=", 
+        RowBox[{"v1", "+", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"v1", ".", "M", ".", "v3"}], ")"}], " ", "v3"}]}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"e2", "=", 
+        RowBox[{"v3", "+", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"v3", ".", "M", ".", "v1"}], ")"}], " ", "v1"}]}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"e3", "=", 
+        RowBox[{"v2", "+", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"v2", ".", "M", ".", "v4"}], ")"}], " ", "v4"}]}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"e4", "=", 
+        RowBox[{"v4", "+", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"v4", ".", "M", ".", "v3"}], ")"}], " ", "v3"}]}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"relations", "=", 
+        RowBox[{"Thread", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"v1", ",", "v2", ",", "v3", ",", "v4"}], "}"}], "==", 
+          RowBox[{"{", 
+           RowBox[{"e1", ",", "e2", ",", "e3", ",", "e4"}], "}"}]}], "]"}]}], 
+       ";", "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"tSolve", ",", "soln"}], "}"}], "=", 
+        RowBox[{"AbsoluteTiming", "[", 
+         RowBox[{"Solve", "[", 
+          RowBox[{"relations", ",", 
+           RowBox[{"Flatten", "[", "vars", "]"}], ",", 
+           RowBox[{"Modulus", "->", "n"}]}], "]"}], "]"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"count", "=", 
+        RowBox[{"Length", "[", "soln", "]"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"Print", "[", 
+        RowBox[{"\"\<Solve time (s): \>\"", ",", 
+         RowBox[{"NumberForm", "[", 
+          RowBox[{"tSolve", ",", 
+           RowBox[{"{", 
+            RowBox[{"6", ",", "3"}], "}"}]}], "]"}]}], "]"}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"Print", "[", 
+        RowBox[{"\"\<|Hom(Q(H), M)| = \>\"", ",", "count"}], "]"}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"(*", "verification", "*)"}], 
+       RowBox[{"residuals", "=", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"v1", "-", "e1"}], ",", 
+          RowBox[{"v2", "-", "e2"}], ",", 
+          RowBox[{"v3", "-", "e3"}], ",", 
+          RowBox[{"v4", "-", "e4"}]}], "}"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"chk", "=", 
+        RowBox[{"Mod", "[", 
+         RowBox[{
+          RowBox[{"residuals", "/.", " ", "soln"}], ",", "n"}], "]"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"okQ", "=", 
+        RowBox[{"AllTrue", "[", 
+         RowBox[{
+          RowBox[{"Flatten", "@", "chk"}], ",", 
+          RowBox[{
+           RowBox[{"#", "==", "0"}], "&"}]}], "]"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"If", "[", 
+        RowBox[{"okQ", ",", 
+         RowBox[{"Print", "[", 
+          
+          RowBox[{"\"\<OK: all relations satisfied modulo \>\"", ",", "n", 
+           ",", "\"\<.\>\""}], "]"}], ",", 
+         RowBox[{"With", "[", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"badIdx", "=", 
+             RowBox[{"Flatten", "@", 
+              RowBox[{"Position", "[", 
+               RowBox[{
+                RowBox[{"Map", "[", 
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{"AllTrue", "[", 
+                    RowBox[{
+                    RowBox[{"Flatten", "@", "#"}], ",", 
+                    RowBox[{
+                    RowBox[{"#", "==", "0"}], "&"}]}], "]"}], "&"}], ",", 
+                  "chk"}], "]"}], ",", "False"}], "]"}]}]}], "}"}], ",", 
+           RowBox[{
+            RowBox[{"Print", "[", 
+             
+             RowBox[{"\"\<WARNING: some relations are nonzero modulo \>\"", ",",
+               "n", ",", "\"\<. Bad solution indices: \>\"", ",", "badIdx"}], 
+             "]"}], ";"}]}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", 
+       RowBox[{"If", "[", 
+        RowBox[{
+         RowBox[{"TrueQ", "[", "computeEnhanced", "]"}], ",", 
+         RowBox[{
+          RowBox[{"solList", "=", 
+           RowBox[{"vars", "/.", " ", "soln"}]}], ";", 
+          RowBox[{"(*", 
+           RowBox[{
+            RowBox[{"solutions", " ", "as", " ", "4", " ", "arc"}], "-", 
+            "vectors"}], "*)"}], 
+          RowBox[{"imgSizes", "=", 
+           RowBox[{"CountDistinct", "/@", "solList"}]}], ";", 
+          RowBox[{"(*", 
+           RowBox[{"#colors", " ", "per", " ", "solution"}], "*)"}], 
+          RowBox[{"tallies", "=", 
+           RowBox[{"SortBy", "[", 
+            RowBox[{
+             RowBox[{"Tally", "[", "imgSizes", "]"}], ",", "First"}], "]"}]}],
+           ";", "\[IndentingNewLine]", 
+          RowBox[{"phiE", "=", 
+           RowBox[{"Total", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{"(", 
+                RowBox[{"#", "[", 
+                 RowBox[{"[", "2", "]"}], "]"}], ")"}], "*", 
+               RowBox[{"q", "^", 
+                RowBox[{"(", 
+                 RowBox[{"#", "[", 
+                  RowBox[{"[", "1", "]"}], "]"}], ")"}]}]}], "&"}], "/@", 
+             "tallies"}], "]"}]}], ";", "\[IndentingNewLine]", 
+          RowBox[{"Print", "[", 
+           RowBox[{"\"\<Tallies (m, a_m): \>\"", ",", "tallies"}], "]"}], ";",
+           "\[IndentingNewLine]", 
+          RowBox[{"Print", "[", 
+           RowBox[{"\"\<\[CapitalPhi]_E(H, M) = \>\"", ",", "phiE"}], "]"}], 
+          ";"}]}], "]"}], ";", "\[IndentingNewLine]", 
+       RowBox[{"(*", 
+        RowBox[{
+        "export", " ", "a", " ", "small", " ", "results", " ", "file"}], 
+        "*)"}], 
+       RowBox[{"tag", "=", 
+        RowBox[{"\"\<Z\>\"", "<>", 
+         RowBox[{"ToString", "[", "n", "]"}], "<>", "\"\<-lam\>\"", "<>", 
+         RowBox[{"ToString", "[", "lambda", "]"}]}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"mStr", "=", 
+        RowBox[{"\"\<results-HopfSum-\>\"", "<>", "tag", 
+         "<>", "\"\<.txt\>\""}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"Export", "[", 
+         RowBox[{"mStr", ",", 
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{"TrueQ", "[", "computeEnhanced", "]"}], ",", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"\"\<n = \>\"", "<>", 
+               RowBox[{"ToString", "[", "n", "]"}]}], ",", 
+              RowBox[{"\"\<lambda = \>\"", "<>", 
+               RowBox[{"ToString", "[", "lambda", "]"}]}], ",", 
+              RowBox[{"\"\<|Hom| = \>\"", "<>", 
+               RowBox[{"ToString", "[", "count", "]"}]}], ",", 
+              RowBox[{"\"\<Tallies (m,a_m) = \>\"", "<>", 
+               RowBox[{"ToString", "[", "tallies", "]"}]}], ",", 
+              RowBox[{"\"\<Phi_E = \>\"", "<>", 
+               RowBox[{"ToString", "[", "phiE", "]"}]}]}], "}"}], ",", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"\"\<n = \>\"", "<>", 
+               RowBox[{"ToString", "[", "n", "]"}]}], ",", 
+              RowBox[{"\"\<lambda = \>\"", "<>", 
+               RowBox[{"ToString", "[", "lambda", "]"}]}], ",", 
+              RowBox[{"\"\<|Hom| = \>\"", "<>", 
+               RowBox[{"ToString", "[", "count", "]"}]}]}], "}"}]}], "]"}]}], 
+         "]"}], "//", "Quiet"}], ";", "\[IndentingNewLine]", 
+       RowBox[{"Print", "[", 
+        RowBox[{"\"\<Saved: \>\"", ",", "mStr"}], "]"}], ";"}]}], "]"}]}], 
+   ";"}], "\n", "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"pass", " ", 
+     RowBox[{"A", ":", 
+      RowBox[{"baseline", " ", "form", " ", "M"}]}]}], "=", "J"}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"RunHopf", "[", 
+    RowBox[{"5", ",", "1"}], "]"}], ";"}], "\[IndentingNewLine]", "\n", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"pass", " ", 
+     RowBox[{"B", ":", 
+      RowBox[{"scaled", " ", "form", " ", "M"}]}]}], "=", 
+    RowBox[{"2", " ", "J"}]}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"RunHopf", "[", 
+    RowBox[{"5", ",", "2"}], "]"}], ";"}], 
+  "\n"}], "\[IndentingNewLine]"}], "Input",
+ CellChangeTimes->{{3.963800561001129*^9, 3.963800619364643*^9}, {
+   3.963800665258566*^9, 3.9638006767694664`*^9}, 3.9639191910800743`*^9, {
+   3.9639631370876007`*^9, 3.9639631432973804`*^9}, 3.963963374486988*^9, 
+   3.963963457372175*^9, {3.9639635487019596`*^9, 3.9639635501777687`*^9}, {
+   3.963963591358021*^9, 3.963963592897949*^9}, {3.963963663222698*^9, 
+   3.963963671966305*^9}, {3.963963716084072*^9, 3.9639637201159286`*^9}, {
+   3.9639638513360825`*^9, 3.963963862507326*^9}, 3.9639639271591244`*^9, 
+   3.963964316841221*^9, {3.9639644108793526`*^9, 3.9639644989932003`*^9}, {
+   3.9639683271742115`*^9, 3.9639683338805504`*^9}, {3.963968405796795*^9, 
+   3.9639684064386654`*^9}, {3.9640554373993225`*^9, 
+   3.9640554735857906`*^9}},ExpressionUUID->"4b0e78ba-aabb-7344-9b72-\
+ad8f73cfdb93"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Saved: \"\>", 
+   "\[InvisibleSpace]", "\<\"results-HopfSum-Z5-lam2.txt\"\>"}],
+  SequenceForm["Saved: ", "results-HopfSum-Z5-lam2.txt"],
+  Editable->False]], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351874504`*^9}, {3.9639683756440544`*^9, 
+   3.963968375648857*^9}, 3.9639684074689083`*^9},
+ CellLabel->
+  "During evaluation of \
+In[906]:=",ExpressionUUID->"2e343df9-d06e-904a-a81c-9888219982eb"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"\[CapitalPhi]_E(H, M) = \"\>", "\[InvisibleSpace]", 
+   RowBox[{
+    RowBox[{"25", " ", "q"}], "+", 
+    RowBox[{"360", " ", 
+     SuperscriptBox["q", "2"]}], "+", 
+    RowBox[{"840", " ", 
+     SuperscriptBox["q", "3"]}]}]}],
+  SequenceForm[
+  "\[CapitalPhi]_E(H, M) = ", 25 $CellContext`q + 360 $CellContext`q^2 + 
+   840 $CellContext`q^3],
+  Editable->False]], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351874504`*^9}, {3.9639683756440544`*^9, 
+   3.963968375648857*^9}, 3.96396840745994*^9},
+ CellLabel->
+  "During evaluation of \
+In[906]:=",ExpressionUUID->"5011607a-fc7c-214d-971b-cf5574f17017"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Tallies (m, a_m): \"\>", "\[InvisibleSpace]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"1", ",", "25"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"2", ",", "360"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"3", ",", "840"}], "}"}]}], "}"}]}],
+  SequenceForm["Tallies (m, a_m): ", {{1, 25}, {2, 360}, {3, 840}}],
+  Editable->False]], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351874504`*^9}, {3.9639683756440544`*^9, 
+   3.963968375648857*^9}, 3.963968407450239*^9},
+ CellLabel->
+  "During evaluation of \
+In[906]:=",ExpressionUUID->"a72ee017-6886-1349-9988-fa80fc2cd92a"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"OK: all relations satisfied modulo \"\>", "\[InvisibleSpace]", 
+   "5", "\[InvisibleSpace]", "\<\".\"\>"}],
+  SequenceForm["OK: all relations satisfied modulo ", 5, "."],
+  Editable->False]], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351874504`*^9}, {3.9639683756440544`*^9, 
+   3.963968375648857*^9}, 3.963968407441242*^9},
+ CellLabel->
+  "During evaluation of \
+In[906]:=",ExpressionUUID->"4102679e-af50-d340-b1a6-52c764ec7be8"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"|Hom(Q(H), M)| = \"\>", "\[InvisibleSpace]", "1225"}],
+  SequenceForm["|Hom(Q(H), M)| = ", 1225],
+  Editable->False]], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351874504`*^9}, {3.9639683756440544`*^9, 
+   3.963968375648857*^9}, 3.9639684073992424`*^9},
+ CellLabel->
+  "During evaluation of \
+In[906]:=",ExpressionUUID->"14d44a49-f54e-2945-9d91-aae83e3461cb"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Solve time (s): \"\>", "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox["\<\"0.113\"\>",
+      ShowStringCharacters->False],
+     0.1128667,
+     AutoDelete->True],
+    NumberForm[#, {6, 3}]& ]}],
+  SequenceForm["Solve time (s): ", 
+   NumberForm[0.1128667, {6, 3}]],
+  Editable->False]], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351874504`*^9}, {3.9639683756440544`*^9, 
+   3.963968375648857*^9}, 3.9639684073902397`*^9},
+ CellLabel->
+  "During evaluation of \
+In[906]:=",ExpressionUUID->"401f4a96-38e5-d84f-8147-49fb4834445b"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Modulus n = \"\>", "\[InvisibleSpace]", "5", 
+   "\[InvisibleSpace]", "\<\";  M =\\n\"\>", "\[InvisibleSpace]", 
+   TagBox[
+    RowBox[{"(", "\[NoBreak]", GridBox[{
+       {"0", "2"},
+       {"3", "0"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.4]}, 
+          Offset[0.2]}}], "\[NoBreak]", ")"}],
+    Function[BoxForm`e$, 
+     MatrixForm[BoxForm`e$]]]}],
+  SequenceForm["Modulus n = ", 5, ";  M =\n", 
+   MatrixForm[{{0, 2}, {3, 0}}]],
+  Editable->False]], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351874504`*^9}, {3.9639683756440544`*^9, 
+   3.963968375648857*^9}, 3.9639684073272552`*^9},
+ CellLabel->
+  "During evaluation of \
+In[906]:=",ExpressionUUID->"6834eaab-8462-f046-bf40-a9834e18984f"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"--- Hopf#Hopf over \|01d53d_\"\>", "\[InvisibleSpace]", "5", 
+   "\[InvisibleSpace]", "\<\" with M = \"\>", "\[InvisibleSpace]", "2", 
+   "\[InvisibleSpace]", "\<\" J ---\"\>"}],
+  SequenceForm["--- Hopf#Hopf over \|01d53d_", 5, " with M = ", 2, " J ---"],
+  Editable->False]], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351874504`*^9}, {3.9639683756440544`*^9, 
+   3.963968375648857*^9}, 3.9639684073162403`*^9},
+ CellLabel->
+  "During evaluation of \
+In[906]:=",ExpressionUUID->"005c67c2-968b-e340-9191-092c4df4c091"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351874504`*^9}, {3.9639683756440544`*^9, 
+   3.963968375648857*^9}, 3.9639684073072414`*^9, {3.9640022478057156`*^9, 
+   3.964002247982313*^9}},ExpressionUUID->"0cdd9910-5428-f144-ad14-\
+4cb9fba74bb3"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351874504`*^9}, {3.9639683756440544`*^9, 
+   3.963968375648857*^9}, 3.9639684072982407`*^9, {3.9640022465372276`*^9, 
+   3.9640022467697983`*^9}},ExpressionUUID->"c1b398e9-7eae-2b46-8f9b-\
+18129ec5eda5"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351874504`*^9}, {3.9639683756440544`*^9, 
+   3.963968375648857*^9}, 3.9639684072882423`*^9, {3.9640022458256416`*^9, 
+   3.9640022459954967`*^9}},ExpressionUUID->"a625787e-7385-0043-8647-\
+edfcccbbb379"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351874504`*^9}, {3.9639683756440544`*^9, 
+   3.963968375648857*^9}, 3.9639684072792397`*^9, {3.9640022453924465`*^9, 
+   3.964002245592516*^9}},ExpressionUUID->"8dbe2e1a-1e2e-9d4c-994e-\
+ffcf65882af7"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351874504`*^9}, {3.9639683756440544`*^9, 
+   3.963968375648857*^9}, 3.9639684072392406`*^9, {3.964002244652685*^9, 
+   3.9640022449055977`*^9}},ExpressionUUID->"19a40705-b3a8-2642-ab0e-\
+0d6fc78d89e0"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351874504`*^9}, {3.9639683756440544`*^9, 
+   3.963968375648857*^9}, 3.963968407230242*^9, {3.9640022437196255`*^9, 
+   3.9640022439035225`*^9}},ExpressionUUID->"379fb26c-dd00-b340-9db5-\
+b01ef6088b1b"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351874504`*^9}, {3.9639683756440544`*^9, 
+   3.963968375648857*^9}, 3.963968407152256*^9, {3.964002241883667*^9, 
+   3.9640022420774574`*^9}},ExpressionUUID->"ab4ac442-3968-494f-b2a7-\
+e6b121704827"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351874504`*^9}, {3.9639683756440544`*^9, 
+   3.963968375648857*^9}, 3.963968407141239*^9, {3.9640022408571644`*^9, 
+   3.964002241365345*^9}},ExpressionUUID->"811f7e1b-1996-d44a-bb34-\
+0b75baf2b1e7"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351874504`*^9}, {3.9639683756440544`*^9, 
+   3.963968375648857*^9}},ExpressionUUID->"c04aa8f5-ebfb-f044-8bde-\
+4f1bf21c4df0"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.96396833517745*^9}, {3.9639683747409763`*^9, 
+   3.963968374775627*^9}},ExpressionUUID->"b7eb3cd5-d81a-ab41-a261-\
+7abc95e3ce00"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351684513`*^9}, {3.9639683739047737`*^9, 
+   3.963968373933523*^9}},ExpressionUUID->"27d3c2b7-8bcf-1449-afe9-\
+912ed9cbf183"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351594505`*^9}, {3.9639683726645336`*^9, 
+   3.963968372693987*^9}},ExpressionUUID->"d2d65c31-8e42-c34f-aa58-\
+194ed75ada86"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351174507`*^9}, {3.963968371856928*^9, 
+   3.9639683718849277`*^9}},ExpressionUUID->"79b23489-b95d-f344-bdba-\
+43f03cd0dc60"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683351054688`*^9}, {3.9639683714337635`*^9, 
+   3.9639683714674664`*^9}},ExpressionUUID->"cd22e2c7-044b-d547-becb-\
+f1c43909a106"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683350114517`*^9}, {3.9639683693253193`*^9, 
+   3.963968369352684*^9}},ExpressionUUID->"c501055a-d52c-5d41-8ab8-\
+a3adec62259f"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683350014515`*^9}, {3.9639683687401676`*^9, 
+   3.9639683687691555`*^9}},ExpressionUUID->"594aeb3f-ee5e-5b40-90ee-\
+e869e750a5eb"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.963968334990452*^9}, {3.963968365430969*^9, 
+   3.9639683654606647`*^9}},ExpressionUUID->"e1b54222-a31f-ed45-81c3-\
+79b30a16f913"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 3.9639683349094505`*^9}, {3.963968366832182*^9, 
+   3.9639683668602505`*^9}},ExpressionUUID->"93629c9e-7d68-cd44-a892-\
+1f734e1231c8"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 
+   3.9639683641604557`*^9}},ExpressionUUID->"e4e59da0-ff45-8843-9717-\
+41baa8f3ec35"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 
+   3.963968363706663*^9}},ExpressionUUID->"82371c1c-aac2-c746-a41b-\
+30f27fbbc60c"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 
+   3.9639683626471615`*^9}},ExpressionUUID->"28e70f15-8f29-d14b-9f3a-\
+44d4e7ee6698"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 
+   3.963968361962099*^9}},ExpressionUUID->"fbb3af32-de5b-ad44-ad47-\
+12a2cc20a07c"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 
+   3.9639683614672375`*^9}},ExpressionUUID->"9256f421-1a05-e14a-9e69-\
+b092c7dc41a4"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 
+   3.963968360854929*^9}},ExpressionUUID->"01bcf42a-2aed-2e4a-9964-\
+5566cabc3e02"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495304369*^9}, {
+   3.963968332547882*^9, 
+   3.963968332577978*^9}},ExpressionUUID->"6df91996-70f4-2b48-bf8f-\
+0e2388963f99"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495297369*^9}, {
+   3.963968332039072*^9, 
+   3.9639683320673656`*^9}},ExpressionUUID->"a9ff94d9-5a2c-cd4c-9c88-\
+a498e0261ee5"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.963967495290369*^9}, {
+   3.9639683312528095`*^9, 
+   3.963968331282818*^9}},ExpressionUUID->"1c8b8de8-2a18-9f46-a12b-\
+8c0f9b0d77c0"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.9639674952832336`*^9}, {
+   3.9639683290633106`*^9, 
+   3.9639683290921516`*^9}},ExpressionUUID->"ff8475bc-57e7-ad41-8529-\
+be0ca69bfe48"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 3.9639674952762337`*^9}, {
+   3.963968329755472*^9, 
+   3.9639683297858047`*^9}},ExpressionUUID->"ee8bd485-de37-124c-8e71-\
+33a072339246"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500655796*^9, {3.9639674923887672`*^9, 
+   3.963967492417761*^9}},ExpressionUUID->"da79f0bb-5f36-ed44-926b-\
+4899c2e8bdd3"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.9639645006477985`*^9, {3.9639674913664436`*^9, 
+   3.963967491394188*^9}},ExpressionUUID->"54835f29-2fdd-e448-8e76-\
+82896dea27c1"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.9639645006386776`*^9, {3.9639674907460403`*^9, 
+   3.9639674907774754`*^9}},ExpressionUUID->"d54606d6-ee24-ca4a-8ec2-\
+37c3ae9fee84"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500631674*^9, {3.963967490193844*^9, 
+   3.9639674902268257`*^9}},ExpressionUUID->"eab44bb7-3a2f-8b4c-9c70-\
+a20730f55fab"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 3.9639643299616337`*^9}, 
+   3.963964500615036*^9, {3.9639674895801697`*^9, 
+   3.9639674896137867`*^9}},ExpressionUUID->"0d3519ef-ebb7-5f47-84ea-\
+6503cefd2322"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639643190707817`*^9, 
+  3.9639643299616337`*^9}},ExpressionUUID->"06d3aea4-d284-aa46-a1b5-\
+9dd5300c0603"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.963964319078781*^9, 
+  3.963964329596897*^9}},ExpressionUUID->"f46e99cc-8541-bb48-896e-\
+3a2a78a14956"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.963964319085779*^9, 
+  3.963964329273485*^9}},ExpressionUUID->"d179845e-9ac2-7c44-a95a-\
+d7125e842a46"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.96396431908778*^9, 
+  3.9639643280545387`*^9}},ExpressionUUID->"42d70521-0f33-744d-b724-\
+69a015b5d2ec"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.963964319089796*^9, 
+  3.9639643277186813`*^9}},ExpressionUUID->"b8c72e57-7278-7b40-8d33-\
+0760fec5bc10"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639639307983265`*^9, 3.9639639350337906`*^9}, {
+  3.9639640965315056`*^9, 3.9639641012723427`*^9}, {3.9639643269036407`*^9, 
+  3.963964326940132*^9}},ExpressionUUID->"980b0123-92ae-fc4b-a494-\
+e945ed86bd8e"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639639307983265`*^9, 3.9639639350337906`*^9}, {
+  3.9639640965315056`*^9, 3.963964101263975*^9}, {3.963964327260969*^9, 
+  3.963964327292055*^9}},ExpressionUUID->"bc24d589-7470-eb49-8d32-\
+321f62de95d3"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639639307983265`*^9, 3.9639639350337906`*^9}, {
+  3.9639640965315056`*^9, 3.963964101249975*^9}, {3.9639643260792313`*^9, 
+  3.963964326104231*^9}},ExpressionUUID->"d35e111d-3945-ae43-bf34-\
+c3dd29d80d16"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639639307983265`*^9, 3.9639639350337906`*^9}, {
+  3.9639640965315056`*^9, 3.963964101234972*^9}, {3.9639643254515495`*^9, 
+  3.963964325959152*^9}},ExpressionUUID->"7a81595d-126e-1b41-acbf-\
+206e08c781f5"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639639307983265`*^9, 3.9639639350337906`*^9}, {
+  3.9639640965315056`*^9, 
+  3.9639640965600224`*^9}},ExpressionUUID->"bd6a33fc-c7e7-d949-87b5-\
+8e197b45c9d0"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639639307983265`*^9, 3.963963935048771*^9}, {
+  3.9639640961519146`*^9, 
+  3.9639640961758747`*^9}},ExpressionUUID->"f28b2d9a-c122-b742-9829-\
+5fa1e4b8e3ba"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.9639640954055367`*^9, 
+  3.9639640957478313`*^9}},ExpressionUUID->"11fb63cb-e415-a345-a683-\
+30e74d7826f2"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{3.963964159828377*^9},
+ CellLabel->"",ExpressionUUID->"077a7868-f446-3649-a9b5-1377019b2eb6"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639639307983265`*^9, 3.9639639350647717`*^9}, {
+   3.963964095006897*^9, 3.9639640950398903`*^9}, 
+   3.9639641482575016`*^9},ExpressionUUID->"69e5b898-8fed-6940-8027-\
+9264f4a72986"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639639307983265`*^9, 3.9639639350667706`*^9}, {
+  3.963964094202017*^9, 
+  3.963964094227047*^9}},ExpressionUUID->"5d657405-bbd7-8d40-80ee-\
+421382c7ee31"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{3.963963930757328*^9, 
+  3.9639640935780888`*^9},ExpressionUUID->"dd92e958-6934-fb49-b6b1-\
+361ccc040866"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639638628921604`*^9, 3.9639638822499027`*^9}, {
+  3.963964092841543*^9, 
+  3.9639640928655415`*^9}},ExpressionUUID->"702d3f2c-c3de-3d4d-814d-\
+9e805a20b43d"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639638628921604`*^9, 3.9639638822429028`*^9}, {
+  3.9639640923529053`*^9, 
+  3.9639640923751106`*^9}},ExpressionUUID->"eaa92e14-c3a6-1945-8d71-\
+7c2758cc95de"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639638628921604`*^9, 3.963963882231903*^9}, {
+  3.963964091314665*^9, 
+  3.963964091338682*^9}},ExpressionUUID->"0d4cb6a3-6647-8243-a64f-\
+05becc14be22"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639638628921604`*^9, 3.9639638822239017`*^9}, {
+  3.9639640903091526`*^9, 
+  3.9639640908122425`*^9}},ExpressionUUID->"01c02066-cf5b-b74f-8bf2-\
+e87db867e53e"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639638628921604`*^9, 
+  3.9639638704479103`*^9}},ExpressionUUID->"7e794feb-e151-0640-aa3a-\
+b32ef03b8254"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.96396386290016*^9, 
+  3.9639638711170845`*^9}},ExpressionUUID->"0c202f11-13c6-5f47-bbb2-\
+56ad9ba14aea"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.963963878688608*^9, 
+  3.96396387903862*^9}},ExpressionUUID->"d045f7f7-70bf-0e41-9c56-\
+b6c088087cc2"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.9639638629152336`*^9, 
+  3.963963871474037*^9}},ExpressionUUID->"f95d3819-756d-f945-8ccc-\
+17e74fdd11a5"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{{3.963963862923256*^9, 
+  3.963963876489113*^9}},ExpressionUUID->"eeb66835-661b-2146-96a1-\
+a1638386bf2c"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.9639636142829494`*^9, {3.9639636646098194`*^9, 3.9639636860542374`*^9}, {
+   3.9639638761551304`*^9, 
+   3.9639638761831303`*^9}},ExpressionUUID->"61baed6c-ff00-364f-8a67-\
+099e2e9c1ead"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.9639636142829494`*^9, {3.9639636646098194`*^9, 3.963963686046219*^9}, {
+   3.963963875502121*^9, 
+   3.963963875536028*^9}},ExpressionUUID->"2b93f15c-0c08-0340-943a-\
+b82a8839a741"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.9639636142829494`*^9, {3.9639636646098194`*^9, 3.9639636860351906`*^9}, {
+   3.9639638747548256`*^9, 
+   3.9639638747861557`*^9}},ExpressionUUID->"9790eac6-1de4-bc46-b7bd-\
+60493593bb77"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.9639636142829494`*^9, {3.9639636646098194`*^9, 3.963963686027191*^9}, {
+   3.963963874400131*^9, 
+   3.963963874429001*^9}},ExpressionUUID->"7b0b0e3e-210b-4940-90d1-\
+0450242114aa"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.9639636142829494`*^9, {3.9639636646098194`*^9, 
+   3.963963678769266*^9}},ExpressionUUID->"b42ed021-85f9-164e-9437-\
+4a79c09c9bc8"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.9639636142829494`*^9, {3.9639636646098194`*^9, 
+   3.9639636775492764`*^9}},ExpressionUUID->"3e478bc4-6a12-e14f-a087-\
+54a75b7703d6"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.9639636822828426`*^9, 3.9639636826326027`*^9}},
+ CellLabel->
+  "In[180]:=",ExpressionUUID->"10d4c47f-4a7e-f443-bd11-c1a026a1f584"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.9639636142829494`*^9, {3.9639636646098194`*^9, 
+   3.963963679879076*^9}},ExpressionUUID->"64309923-b843-ad4c-8f78-\
+1a046d2f76bb"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.9639636142829494`*^9, {3.9639636646098194`*^9, 
+   3.9639636807816505`*^9}},ExpressionUUID->"db2d5081-dafb-4a49-a115-\
+ca27a79c963a"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.963963605777727*^9, 
+  3.963963605779728*^9}},ExpressionUUID->"ba3f85b0-5b7e-7543-8664-\
+e6a4cf0cf5ed"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.963963144112631*^9, {3.963963425684103*^9, 3.9639634257092056`*^9}, {
+   3.963963459032713*^9, 3.9639634685963917`*^9}, 3.9639635599012585`*^9, {
+   3.963963606356991*^9, 
+   3.963963606393265*^9}},ExpressionUUID->"e27f8cc0-7590-3f4c-9e49-\
+f84036edc81c"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.963963144112631*^9, {3.963963425684103*^9, 3.9639634257092056`*^9}, {
+   3.963963459032713*^9, 3.9639634685963917`*^9}, 3.963963559895262*^9, {
+   3.963963607472025*^9, 
+   3.9639636074990253`*^9}},ExpressionUUID->"628cc6be-0b28-f049-954e-\
+32ab0c24fb10"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.963963144112631*^9, {3.963963425684103*^9, 3.9639634257092056`*^9}, {
+   3.963963459032713*^9, 3.9639634685963917`*^9}, 3.9639635598892612`*^9, {
+   3.9639636077493*^9, 
+   3.963963607778532*^9}},ExpressionUUID->"b5c29667-1e08-cf4e-b756-\
+ecb953f38b58"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.963963144112631*^9, {3.963963425684103*^9, 3.9639634257092056`*^9}, {
+   3.963963459032713*^9, 3.9639634685963917`*^9}, {3.9639636085653515`*^9, 
+   3.9639636085914783`*^9}},ExpressionUUID->"91425f29-29a7-9243-ace3-\
+f9c3dc4a53fb"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.963963144112631*^9, {3.963963425684103*^9, 3.9639634257092056`*^9}, {
+   3.963963459032713*^9, 3.9639634685919247`*^9}, {3.9639636082114487`*^9, 
+   3.963963608236662*^9}},ExpressionUUID->"b12bfbdf-caf1-a442-9cff-\
+d93c22a4d340"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.963963144112631*^9, {3.963963425684103*^9, 3.9639634257092056`*^9}, {
+   3.963963459032713*^9, 3.963963468585947*^9}, {3.9639636096007442`*^9, 
+   3.963963609628742*^9}},ExpressionUUID->"b2bbdc19-791f-0f48-be89-\
+7cff2017c989"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.963963144112631*^9, {3.963963425684103*^9, 3.9639634257092056`*^9}, 
+   3.963963459032713*^9, {3.963963608959091*^9, 
+   3.963963612138933*^9}},ExpressionUUID->"dca45d8c-6b43-be4a-aa3b-\
+2eb74ceca567"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.963963144112631*^9, {3.963963425684103*^9, 3.9639634257092056`*^9}, 
+   3.9639634590287113`*^9, {3.9639636110300407`*^9, 
+   3.963963611359705*^9}},ExpressionUUID->"1b9ce0aa-da21-7447-958d-\
+4e8c2de197fa"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.963963144112631*^9, {3.963963425684103*^9, 3.9639634257092056`*^9}, 
+   3.9639634590247097`*^9, 
+   3.96396356235067*^9},ExpressionUUID->"d913bdbf-ba0f-4941-b51d-\
+8a05fa3e64c8"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.963963144112631*^9, {3.963963425684103*^9, 
+   3.9639634257092056`*^9}},ExpressionUUID->"f3c274a6-a296-a342-ad74-\
+5436da7550cc"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.963963144127632*^9, {3.963963424183861*^9, 
+   3.9639634242108765`*^9}},ExpressionUUID->"daa47719-ed5f-e340-8a59-\
+99ba4ce0dce8"],
+
+Cell[BoxData[""], "Print",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{
+  3.9639631441306305`*^9, {3.963963422108116*^9, 
+   3.9639634221321335`*^9}},ExpressionUUID->"de015229-c2ec-0d45-908e-\
+09f393abb6c4"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.9639634203261623`*^9, 
+  3.9639634233007946`*^9}},ExpressionUUID->"fc7bb5c0-087d-0041-910b-\
+1e56b4f1074c"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.9639192009651604`*^9, 
+  3.963919201056162*^9}},ExpressionUUID->"578b970f-ffd7-b343-98f6-\
+87efca5acdda"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.9639191999526463`*^9, 
+  3.9639192006346283`*^9}},ExpressionUUID->"51d01c3c-09b6-034c-9063-\
+571fe0969529"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.963919196606695*^9, 
+  3.963919198878851*^9}},ExpressionUUID->"f8529e5c-45c8-614f-b0de-\
+73f232d33392"]
+},
+WindowSize->{1428, 765.75},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+PrivateNotebookOptions->{"CloudPublishPath"->"/Published/Hopf_Links_\
+Computation_Z5.nb"},
+Magnification:>0.9 Inherited,
+FrontEndVersion->"14.2 for Microsoft Windows (64-bit) (March 14, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"51e84aca-eb3c-7747-8207-a63dc1d6735d"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 12119, 297, 761, "Input",ExpressionUUID->"4b0e78ba-aabb-7344-9b72-ad8f73cfdb93"],
+Cell[CellGroupData[{
+Cell[12720, 323, 644, 14, 19, "Print",ExpressionUUID->"2e343df9-d06e-904a-a81c-9888219982eb"],
+Cell[13367, 339, 846, 21, 19, "Print",ExpressionUUID->"5011607a-fc7c-214d-971b-cf5574f17017"],
+Cell[14216, 362, 849, 21, 19, "Print",ExpressionUUID->"a72ee017-6886-1349-9988-fa80fc2cd92a"],
+Cell[15068, 385, 675, 14, 19, "Print",ExpressionUUID->"4102679e-af50-d340-b1a6-52c764ec7be8"],
+Cell[15746, 401, 604, 13, 19, "Print",ExpressionUUID->"14d44a49-f54e-2945-9d91-aae83e3461cb"],
+Cell[16353, 416, 795, 21, 19, "Print",ExpressionUUID->"401f4a96-38e5-d84f-8147-49fb4834445b"],
+Cell[17151, 439, 1190, 30, 47, "Print",ExpressionUUID->"6834eaab-8462-f046-bf40-a9834e18984f"],
+Cell[18344, 471, 763, 15, 19, "Print",ExpressionUUID->"005c67c2-968b-e340-9191-092c4df4c091"],
+Cell[19110, 488, 457, 8, 19, "Print",ExpressionUUID->"0cdd9910-5428-f144-ad14-4cb9fba74bb3"],
+Cell[19570, 498, 459, 8, 19, "Print",ExpressionUUID->"c1b398e9-7eae-2b46-8f9b-18129ec5eda5"],
+Cell[20032, 508, 459, 8, 19, "Print",ExpressionUUID->"a625787e-7385-0043-8647-edfcccbbb379"],
+Cell[20494, 518, 457, 8, 19, "Print",ExpressionUUID->"8dbe2e1a-1e2e-9d4c-994e-ffcf65882af7"],
+Cell[20954, 528, 457, 8, 19, "Print",ExpressionUUID->"19a40705-b3a8-2642-ab0e-0d6fc78d89e0"],
+Cell[21414, 538, 457, 8, 19, "Print",ExpressionUUID->"379fb26c-dd00-b340-9db5-b01ef6088b1b"],
+Cell[21874, 548, 455, 8, 19, "Print",ExpressionUUID->"ab4ac442-3968-494f-b2a7-e6b121704827"],
+Cell[22332, 558, 455, 8, 19, "Print",ExpressionUUID->"811f7e1b-1996-d44a-bb34-0b75baf2b1e7"],
+Cell[22790, 568, 381, 7, 19, "Print",ExpressionUUID->"c04aa8f5-ebfb-f044-8bde-4f1bf21c4df0"],
+Cell[23174, 577, 378, 7, 19, "Print",ExpressionUUID->"b7eb3cd5-d81a-ab41-a261-7abc95e3ce00"],
+Cell[23555, 586, 381, 7, 19, "Print",ExpressionUUID->"27d3c2b7-8bcf-1449-afe9-912ed9cbf183"],
+Cell[23939, 595, 381, 7, 19, "Print",ExpressionUUID->"d2d65c31-8e42-c34f-aa58-194ed75ada86"],
+Cell[24323, 604, 381, 7, 19, "Print",ExpressionUUID->"79b23489-b95d-f344-bdba-43f03cd0dc60"],
+Cell[24707, 613, 383, 7, 19, "Print",ExpressionUUID->"cd22e2c7-044b-d547-becb-f1c43909a106"],
+Cell[25093, 622, 381, 7, 19, "Print",ExpressionUUID->"c501055a-d52c-5d41-8ab8-a3adec62259f"],
+Cell[25477, 631, 383, 7, 19, "Print",ExpressionUUID->"594aeb3f-ee5e-5b40-90ee-e869e750a5eb"],
+Cell[25863, 640, 379, 7, 19, "Print",ExpressionUUID->"e1b54222-a31f-ed45-81c3-79b30a16f913"],
+Cell[26245, 649, 381, 7, 19, "Print",ExpressionUUID->"93629c9e-7d68-cd44-a892-1f734e1231c8"],
+Cell[26629, 658, 333, 7, 19, "Print",ExpressionUUID->"e4e59da0-ff45-8843-9717-41baa8f3ec35"],
+Cell[26965, 667, 331, 7, 19, "Print",ExpressionUUID->"82371c1c-aac2-c746-a41b-30f27fbbc60c"],
+Cell[27299, 676, 333, 7, 19, "Print",ExpressionUUID->"28e70f15-8f29-d14b-9f3a-44d4e7ee6698"],
+Cell[27635, 685, 331, 7, 19, "Print",ExpressionUUID->"fbb3af32-de5b-ad44-ad47-12a2cc20a07c"],
+Cell[27969, 694, 333, 7, 19, "Print",ExpressionUUID->"9256f421-1a05-e14a-9e69-b092c7dc41a4"],
+Cell[28305, 703, 331, 7, 19, "Print",ExpressionUUID->"01bcf42a-2aed-2e4a-9964-5566cabc3e02"],
+Cell[28639, 712, 331, 7, 19, "Print",ExpressionUUID->"6df91996-70f4-2b48-bf8f-0e2388963f99"],
+Cell[28973, 721, 333, 7, 19, "Print",ExpressionUUID->"a9ff94d9-5a2c-cd4c-9c88-a498e0261ee5"],
+Cell[29309, 730, 333, 7, 19, "Print",ExpressionUUID->"1c8b8de8-2a18-9f46-a12b-8c0f9b0d77c0"],
+Cell[29645, 739, 337, 7, 19, "Print",ExpressionUUID->"ff8475bc-57e7-ad41-8529-be0ca69bfe48"],
+Cell[29985, 748, 335, 7, 19, "Print",ExpressionUUID->"ee8bd485-de37-124c-8e71-33a072339246"],
+Cell[30323, 757, 281, 6, 19, "Print",ExpressionUUID->"da79f0bb-5f36-ed44-926b-4899c2e8bdd3"],
+Cell[30607, 765, 283, 6, 19, "Print",ExpressionUUID->"54835f29-2fdd-e448-8e76-82896dea27c1"],
+Cell[30893, 773, 285, 6, 19, "Print",ExpressionUUID->"d54606d6-ee24-ca4a-8ec2-37c3ae9fee84"],
+Cell[31181, 781, 281, 6, 19, "Print",ExpressionUUID->"eab44bb7-3a2f-8b4c-9c70-a20730f55fab"],
+Cell[31465, 789, 283, 6, 19, "Print",ExpressionUUID->"0d3519ef-ebb7-5f47-84ea-6503cefd2322"],
+Cell[31751, 797, 206, 5, 19, "Print",ExpressionUUID->"06d3aea4-d284-aa46-a1b5-9dd5300c0603"],
+Cell[31960, 804, 202, 5, 19, "Print",ExpressionUUID->"f46e99cc-8541-bb48-896e-3a2a78a14956"],
+Cell[32165, 811, 202, 5, 19, "Print",ExpressionUUID->"d179845e-9ac2-7c44-a95a-d7125e842a46"],
+Cell[32370, 818, 203, 5, 19, "Print",ExpressionUUID->"42d70521-0f33-744d-b724-69a015b5d2ec"],
+Cell[32576, 825, 204, 5, 19, "Print",ExpressionUUID->"b8c72e57-7278-7b40-8d33-0760fec5bc10"],
+Cell[32783, 832, 307, 6, 19, "Print",ExpressionUUID->"980b0123-92ae-fc4b-a494-e945ed86bd8e"],
+Cell[33093, 840, 303, 6, 19, "Print",ExpressionUUID->"bc24d589-7470-eb49-8d32-321f62de95d3"],
+Cell[33399, 848, 305, 6, 19, "Print",ExpressionUUID->"d35e111d-3945-ae43-bf34-c3dd29d80d16"],
+Cell[33707, 856, 305, 6, 19, "Print",ExpressionUUID->"7a81595d-126e-1b41-acbf-206e08c781f5"],
+Cell[34015, 864, 259, 6, 19, "Print",ExpressionUUID->"bd6a33fc-c7e7-d949-87b5-8e197b45c9d0"],
+Cell[34277, 872, 257, 6, 19, "Print",ExpressionUUID->"f28b2d9a-c122-b742-9829-5fa1e4b8e3ba"]
+}, Open  ]]
+}, Open  ]],
+Cell[34561, 882, 156, 3, 25, "Input",ExpressionUUID->"11fb63cb-e415-a345-a683-30e74d7826f2"],
+Cell[CellGroupData[{
+Cell[34742, 889, 139, 2, 25, "Input",ExpressionUUID->"077a7868-f446-3649-a9b5-1377019b2eb6"],
+Cell[CellGroupData[{
+Cell[34906, 895, 283, 6, 19, "Print",ExpressionUUID->"69e5b898-8fed-6940-8027-9264f4a72986"],
+Cell[35192, 903, 255, 6, 19, "Print",ExpressionUUID->"5d657405-bbd7-8d40-80ee-421382c7ee31"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[35496, 915, 152, 3, 25, "Input",ExpressionUUID->"dd92e958-6934-fb49-b6b1-361ccc040866"],
+Cell[CellGroupData[{
+Cell[35673, 922, 257, 6, 19, "Print",ExpressionUUID->"702d3f2c-c3de-3d4d-814d-9e805a20b43d"],
+Cell[35933, 930, 259, 6, 19, "Print",ExpressionUUID->"eaa92e14-c3a6-1945-8d71-7c2758cc95de"],
+Cell[36195, 938, 253, 6, 19, "Print",ExpressionUUID->"0d4cb6a3-6647-8243-a64f-05becc14be22"],
+Cell[36451, 946, 259, 6, 19, "Print",ExpressionUUID->"01c02066-cf5b-b74f-8bf2-e87db867e53e"],
+Cell[36713, 954, 206, 5, 19, "Print",ExpressionUUID->"7e794feb-e151-0640-aa3a-b32ef03b8254"],
+Cell[36922, 961, 203, 5, 19, "Print",ExpressionUUID->"0c202f11-13c6-5f47-bbb2-56ad9ba14aea"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[37174, 972, 151, 3, 25, "Input",ExpressionUUID->"d045f7f7-70bf-0e41-9c56-b6c088087cc2"],
+Cell[CellGroupData[{
+Cell[37350, 979, 204, 5, 19, "Print",ExpressionUUID->"f95d3819-756d-f945-8ccc-17e74fdd11a5"],
+Cell[37557, 986, 202, 5, 19, "Print",ExpressionUUID->"eeb66835-661b-2146-96a1-a1638386bf2c"],
+Cell[37762, 993, 288, 7, 19, "Print",ExpressionUUID->"61baed6c-ff00-364f-8a67-099e2e9c1ead"],
+Cell[38053, 1002, 282, 7, 19, "Print",ExpressionUUID->"2b93f15c-0c08-0340-943a-b82a8839a741"],
+Cell[38338, 1011, 288, 7, 19, "Print",ExpressionUUID->"9790eac6-1de4-bc46-b7bd-60493593bb77"],
+Cell[38629, 1020, 282, 7, 19, "Print",ExpressionUUID->"7b0b0e3e-210b-4940-90d1-0450242114aa"],
+Cell[38914, 1029, 232, 6, 19, "Print",ExpressionUUID->"b42ed021-85f9-164e-9437-4a79c09c9bc8"],
+Cell[39149, 1037, 234, 6, 19, "Print",ExpressionUUID->"3e478bc4-6a12-e14f-a087-54a75b7703d6"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[39432, 1049, 179, 3, 25, "Input",ExpressionUUID->"10d4c47f-4a7e-f443-bd11-c1a026a1f584"],
+Cell[CellGroupData[{
+Cell[39636, 1056, 232, 6, 19, "Print",ExpressionUUID->"64309923-b843-ad4c-8f78-1a046d2f76bb"],
+Cell[39871, 1064, 234, 6, 19, "Print",ExpressionUUID->"db2d5081-dafb-4a49-a115-ca27a79c963a"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[40154, 1076, 152, 3, 25, "Input",ExpressionUUID->"ba3f85b0-5b7e-7543-8664-e6a4cf0cf5ed"],
+Cell[CellGroupData[{
+Cell[40331, 1083, 356, 8, 19, "Print",ExpressionUUID->"e27f8cc0-7590-3f4c-9e49-f84036edc81c"],
+Cell[40690, 1093, 356, 8, 19, "Print",ExpressionUUID->"628cc6be-0b28-f049-954e-32ab0c24fb10"],
+Cell[41049, 1103, 354, 8, 19, "Print",ExpressionUUID->"b5c29667-1e08-cf4e-b756-ecb953f38b58"],
+Cell[41406, 1113, 332, 7, 19, "Print",ExpressionUUID->"91425f29-29a7-9243-ace3-f9c3dc4a53fb"],
+Cell[41741, 1122, 330, 7, 19, "Print",ExpressionUUID->"b12bfbdf-caf1-a442-9cff-d93c22a4d340"],
+Cell[42074, 1131, 328, 7, 19, "Print",ExpressionUUID->"b2bbdc19-791f-0f48-be89-7cff2017c989"],
+Cell[42405, 1140, 302, 7, 19, "Print",ExpressionUUID->"dca45d8c-6b43-be4a-aa3b-2eb74ceca567"],
+Cell[42710, 1149, 306, 7, 19, "Print",ExpressionUUID->"1b9ce0aa-da21-7447-958d-4e8c2de197fa"],
+Cell[43019, 1158, 279, 7, 19, "Print",ExpressionUUID->"d913bdbf-ba0f-4941-b51d-8a05fa3e64c8"],
+Cell[43301, 1167, 230, 6, 19, "Print",ExpressionUUID->"f3c274a6-a296-a342-ad74-5436da7550cc"],
+Cell[43534, 1175, 230, 6, 19, "Print",ExpressionUUID->"daa47719-ed5f-e340-8a59-99ba4ce0dce8"],
+Cell[43767, 1183, 232, 6, 19, "Print",ExpressionUUID->"de015229-c2ec-0d45-908e-09f393abb6c4"]
+}, Open  ]]
+}, Open  ]],
+Cell[44026, 1193, 156, 3, 25, "Input",ExpressionUUID->"fc7bb5c0-087d-0041-910b-1e56b4f1074c"],
+Cell[44185, 1198, 154, 3, 25, "Input",ExpressionUUID->"578b970f-ffd7-b343-98f6-87efca5acdda"],
+Cell[44342, 1203, 156, 3, 25, "Input",ExpressionUUID->"51d01c3c-09b6-034c-9063-571fe0969529"],
+Cell[44501, 1208, 152, 3, 25, "Input",ExpressionUUID->"f8529e5c-45c8-614f-b0de-73f232d33392"]
+}
+]
+*)
+
